@@ -10,6 +10,7 @@ export const announcement = {
   packageName: 'Gift package',
   giftsSummary: 'Package and truck',
   deliveryDate: 'December 1',
+  acceptanceFee: 700,
   disclosure: 'Demonstration only. The proposed prizes, sender and delivery arrangements are unverified.',
   verification: 'No winnings or delivery arrangements have been verified. No payment or personal information is required.',
 } as const;
