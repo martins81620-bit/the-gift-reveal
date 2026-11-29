@@ -9,7 +9,6 @@ export function PrizeShowcase() {
       <Coins className="section-icon" size={28} aria-hidden="true" />
       <h3 id="cash-title" className="eyebrow">Proposed cash prize</h3>
       <p className="amount">{amount} <span>{announcement.currency}</span></p>
-      <p className="muted">Unverified demonstration prize</p>
     </section>
   );
 }
