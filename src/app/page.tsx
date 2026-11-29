@@ -3,7 +3,6 @@ import { GiftReveal } from '@/components/GiftReveal';
 import { PrizeShowcase } from '@/components/PrizeShowcase';
 import { TruckShowcase } from '@/components/TruckShowcase';
 import { PackageSection } from '@/components/PackageSection';
-import { DeliveryInformation } from '@/components/DeliveryInformation';
 import { SenderSection } from '@/components/SenderSection';
 import { Footer } from '@/components/Footer';
 import { announcement } from '@/config/announcement';
@@ -21,7 +20,6 @@ export default function Home() {
           <TruckShowcase />
           <div className="details">
             <PackageSection />
-            <DeliveryInformation />
             <SenderSection />
           </div>
         </GiftReveal>
