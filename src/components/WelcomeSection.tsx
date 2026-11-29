@@ -1,5 +1,6 @@
 import { Gift, ShieldCheck, Sparkle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import type { FormEvent } from 'react';
 import { announcement } from '@/config/announcement';
 
 interface Props {
@@ -10,6 +11,24 @@ interface Props {
 }
 
 export function WelcomeSection({ onReveal, opening, revealed, reducedMotion }: Props) {
+  const amount = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: announcement.currency,
+    maximumFractionDigits: 0,
+  }).format(announcement.amount);
+  const fields = [
+    ['Name', announcement.recipient],
+    ['Sender', announcement.sender],
+    ['Winnings to receive', announcement.giftsSummary],
+    ['Delivery date', announcement.deliveryDate],
+    ['Amount to receive', `${amount} ${announcement.currency}`],
+  ];
+
+  function submitInformation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onReveal();
+  }
+
   return (
     <section id="welcome" className="hero shell" aria-labelledby="welcome-title">
       <div className="hero-copy">
@@ -18,11 +37,21 @@ export function WelcomeSection({ onReveal, opening, revealed, reducedMotion }: P
           <em>{announcement.recipient.split(' ').slice(1).join(' ')}</em>
         </h1>
         <p className="intro">Unwrap a proposed cash prize, a {announcement.truck.name} and a {announcement.packageName.toLowerCase()} in this interactive demonstration.</p>
-        <button className="reveal-button" onClick={onReveal} aria-controls="prize-showcase" aria-expanded={revealed} aria-disabled={opening}>
-          <Gift size={19} aria-hidden="true" />
-          {opening ? 'Opening gifts…' : revealed ? 'View Your Gifts' : 'Reveal Your Gifts'}
-        </button>
-        <p className="disclosure"><ShieldCheck size={17} aria-hidden="true" />{announcement.disclosure}</p>
+        <p id="announcement-disclosure" className="disclosure"><ShieldCheck size={17} aria-hidden="true" />{announcement.disclosure}</p>
+        <form className="announcement-form" onSubmit={submitInformation} aria-describedby="announcement-disclosure">
+          <div className="announcement-fields">
+            {fields.map(([label, value]) => (
+              <label key={label} className="announcement-field">
+                <span>{label}</span>
+                <input type="text" value={value} readOnly />
+              </label>
+            ))}
+          </div>
+          <button type="submit" className="reveal-button" aria-controls="prize-showcase" aria-expanded={revealed} aria-disabled={opening}>
+            <Gift size={19} aria-hidden="true" />
+            {opening ? 'Opening gifts…' : 'Submit Information'}
+          </button>
+        </form>
       </div>
       <div className="gift-stage" aria-hidden="true">
         <span className="orbit orbit-outer" /><span className="orbit orbit-inner" />

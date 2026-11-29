@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Activate **Reveal Your Gifts** to open the gift and move to the showcase. System reduced-motion settings disable confetti and animated scrolling.
+Open http://localhost:3000. Review the read-only demonstration details and activate **Submit Information** to open the gift and move to the showcase. System reduced-motion settings disable confetti and animated scrolling.
 
 ## Directory structure
 

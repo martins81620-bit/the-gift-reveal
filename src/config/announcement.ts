@@ -8,6 +8,7 @@ export const announcement = {
   currency: 'USD',
   truck: { image: truck, name: 'Red GMC pickup truck', alt: 'Red GMC pickup truck in the supplied photograph' },
   packageName: 'Gift package',
+  giftsSummary: 'Package and truck',
   deliveryDate: 'December 1',
   disclosure: 'Demonstration only. The proposed prizes, sender and delivery arrangements are unverified.',
   verification: 'No winnings or delivery arrangements have been verified. No payment or personal information is required.',

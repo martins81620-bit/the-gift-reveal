@@ -29,6 +29,21 @@ h1 em { color: var(--gold); }
 :focus-visible { outline: 2px solid #f7dc88; outline-offset: 5px; }
 .disclosure { display: flex; align-items: flex-start; gap: .6rem; margin-top: 1.4rem; color: var(--muted); max-width: 45ch; font-size: .875rem; line-height: 1.55; }
 .disclosure svg { flex: none; margin-top: .14rem; color: var(--gold); }
+.announcement-form { margin-top: 1.25rem; }
+.announcement-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.announcement-field { display: grid; gap: .35rem; min-width: 0; font-size: .875rem; color: var(--muted); }
+.announcement-field:nth-child(3) { grid-column: 1 / -1; }
+.announcement-field input {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .75rem;
+  background: #171311;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ivory);
+  font-size: 1rem;
+}
+
 .gift-stage { isolation: isolate; position: relative; display: grid; place-items: center; aspect-ratio: 1; background: radial-gradient(ellipse, #6e361b7a, #351c1b33 50%, transparent 72%); }
 .orbit { position: absolute; border-radius: 50%; border: 1px solid var(--line); inset: 6%; }
 .orbit-inner { inset: 12%; border-style: dashed; opacity: .65; }
